@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CreditScore Made Easy</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', Arial; background: #0a1628; color: #e2e8f0; min-height: 100vh; }
+    .topbar { background: #0f2340; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #58a2c2; }
+    .topbar b { font-size: 20px; color: #fff; } .topbar b span { color: #58a2c2; }
+    .topbar .brand-sub { font-size: 11px; color: #58a2c2; letter-spacing: 1.5px; font-weight: 700; display: block; margin-top: 2px; }
+    .topbar small { color: #94a3b8; }
+    .container { max-width: 720px; margin: 28px auto; padding: 0 16px 40px; }
+    .hero { background: linear-gradient(135deg, #132e57 0%, #0f2340 60%, #1a3a5e 100%); border: 1px solid #1e3a5f; border-radius: 16px; padding: 28px; margin-bottom: 20px; }
+    .hero h1 { margin: 0; font-size: 28px; line-height: 1.2; color: #fff; } .hero h1 span { color: #58a2c2; }
+    .hero p { color: #cbd5e1; margin: 10px 0 0; font-size: 14px; line-height: 1.5; }
+    .stats { display: flex; gap: 12px; margin-top: 18px; }
+    .stat { flex: 1; background: rgba(255,255,255,0.06); border-radius: 10px; padding: 12px; text-align: center; }
+    .stat b { display: block; font-size: 18px; color: #fff; }
+    .stat small { color: #94a3b8; font-size: 12px; }
+    .card { background: #ffffff; color: #0f242a; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    .card h2 { margin: 22px 0 10px; font-size: 16px; color: #0f2340; } .card h2:first-child { margin-top: 0; }
+    label { display: block; margin: 12px 0 5px; font-weight: 600; font-size: 13px; color: #334155; }
+    input, select { width: 100%; padding: 11px 12px; border: 1.5px solid #e2e8f0; border-radius: 10px; font-size: 14px; outline: none; }
+    input:focus, select:focus { border-color: #2563eb; }
+    .row { display: flex; gap: 12px; } .row > div { flex: 1; }
+    button { width: 100%; padding: 14px; margin-top: 22px; background: #14b8a6; color: #ffffff; border: none; font-weight: 800; font-size: 16px; border-radius: 10px; cursor: pointer; }
+    button:hover { background: #0d9488; }
+    #result { margin-top: 20px; display: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; }
+    #result h2 { color: #0f2340; }
+    .score-card { background: #ffffff; border: 1px solid #e2e8f0; border-left: 5px solid #14b8a6; padding: 14px 16px; margin: 10px 0; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .score-card b { font-size: 24px; color: #0f2340; }
+    .card-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 14px; margin: 10px 0; }
+    .card-box h3 { margin: 0 0 6px; font-size: 14px; color: #0f2340; }
+    .hint { font-size: 12px; color: #64748b; margin-top: 4px; }
+    .footer { text-align: center; color: #94a3b8; font-size: 12px; margin-top: 18px; line-height: 1.5; padding: 0 10px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <b>CREDIT<span>SCORE</span> PRO</b>
+      <span class="brand-sub">CREDITSCORE MADE EASY</span>
+    </div>
+    <small>Multi-Bureau • Multi-Country</small>
+  </div>
+  <div class="container">
+    <div class="hero">
+      <h1>Know Your Credit<br><span>Before The Bank Does.</span></h1>
+      <p>Enter each card individually - just like a real bank statement. We sum them up for you.</p>
+      <div class="stats">
+        <div class="stat"><b>4</b><small>Bureaus</small></div>
+        <div class="stat"><b>5</b><small>Countries</small></div>
+        <div class="stat"><b>100%</b><small>Private</small></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Country</h2>
+      <label>Select Country</label>
+      <select id="country">
+        <option value="1">United States (300-850)</option>
+        <option value="2">India (300-900)</option>
+        <option value="3">Canada (300-900)</option>
+        <option value="4">United Kingdom</option>
+        <option value="5">Australia</option>
+      </select>
+      <h2>1. Payment History</h2>
+      <div class="row">
+        <div><label>30-day late count</label><input id="late30" type="number" placeholder="e.g. 0"></div>
+        <div><label>60-day late count</label><input id="late60" type="number" placeholder="e.g. 0"></div>
+      </div>
+      <div class="row">
+        <div><label>90+ day late count</label><input id="late90" type="number" placeholder="e.g. 0"></div>
+        <div><label>Derogatory mark (1=Yes, 0=No)</label><input id="derogatory" type="number" placeholder="e.g. 0"></div>
+      </div>
+      <h2>2. Amounts Owed - Per Card</h2>
+      <label>How many credit cards do you have?</label>
+      <input id="numCreditCards" type="number" placeholder="e.g. 2" value="">
+      <div class="hint">Type a number and press Tab - card boxes will appear below.</div>
+      <div id="cardsContainer"></div>
+      <label>Loan Remaining Balance</label><input id="loanRemaining" type="number" placeholder="e.g. 0">
+      <label>Loan Original Amount</label><input id="loanOriginal" type="number" placeholder="e.g. 0">
+      <h2>3. Length of History - Per Account</h2>
+      <label>Oldest account age (months)</label><input id="oldestMonths" type="number" placeholder="e.g. 60">
+      <label>Total number of credit accounts</label><input id="totalAccounts" type="number" placeholder="e.g. 3">
+      <div class="hint">Type total accounts - age boxes for each account will appear.</div>
+      <div id="accountsContainer"></div>
+      <h2>4. New Credit</h2>
+      <div class="row">
+        <div><label>Hard inquiries (last 12 months)</label><input id="inquiries12m" type="number" placeholder="e.g. 1"></div>
+        <div><label>Newest account age (months)</label><input id="newestMonths" type="number" placeholder="e.g. 12"></div>
+      </div>
+      <button id="checkBtn">Calculate My Scores →</button>
+      <div id="result"></div>
+    </div>
+    <p class="footer">For educational purposes only.<br>This calculator provides estimates based on your inputs and does not give your actual official credit score from any bureau.</p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
