@@ -1,0 +1,11 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "CreditScore Made Easy - Frontend",
+  "main": "app.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "start": "serve . -l 3000"
+  }
+}
