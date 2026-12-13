@@ -81,4 +81,4 @@ btn.addEventListener("click", async () => {
     catch (e) {
         result.innerHTML = "Backend not running. Start Java Terminal first.";
     }
-});
+});//not end ,add more features
