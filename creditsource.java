@@ -2,7 +2,7 @@
 
 import java.util.Scanner;
 
-public class creditsource {
+public class creditsource {// add other countries and make link for offline website
 
     private static void printSubscores(String bureauName, double p, double o, double h, double m, double n, double weightedIndex, int numCreditCards) {
         System.out.println("\n--- " + bureauName + " Category Breakdown (0 to 100) ---");
